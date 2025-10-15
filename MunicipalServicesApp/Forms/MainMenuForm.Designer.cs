@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainMenuForm));
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblSubtitle = new System.Windows.Forms.Label();
             this.btnReportIssues = new System.Windows.Forms.Button();
@@ -39,9 +40,9 @@
             this.timer = new System.Windows.Forms.Timer(this.components);
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.pnlButtons = new System.Windows.Forms.Panel();
+            this.lblCommunityStats = new System.Windows.Forms.Label();
             this.communityProgressBar = new System.Windows.Forms.ProgressBar();
             this.lblCommunityProgress = new System.Windows.Forms.Label();
-            this.lblCommunityStats = new System.Windows.Forms.Label();
             this.btnUserGuide = new System.Windows.Forms.Button();
             this.lblUserGuide = new System.Windows.Forms.Label();
             this.lblWelcome = new System.Windows.Forms.Label();
@@ -59,7 +60,7 @@
             this.lblTitle.ForeColor = System.Drawing.Color.White;
             this.lblTitle.Location = new System.Drawing.Point(20, 15);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(418, 41);
+            this.lblTitle.Size = new System.Drawing.Size(463, 50);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Municipal Services Portal";
             // 
@@ -70,7 +71,7 @@
             this.lblSubtitle.ForeColor = System.Drawing.Color.White;
             this.lblSubtitle.Location = new System.Drawing.Point(25, 56);
             this.lblSubtitle.Name = "lblSubtitle";
-            this.lblSubtitle.Size = new System.Drawing.Size(274, 20);
+            this.lblSubtitle.Size = new System.Drawing.Size(377, 25);
             this.lblSubtitle.TabIndex = 1;
             this.lblSubtitle.Text = "Connecting citizens with municipal services";
             // 
@@ -83,7 +84,7 @@
             this.btnReportIssues.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(185)))));
             this.btnReportIssues.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(134)))), ((int)(((byte)(193)))));
             this.btnReportIssues.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReportIssues.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular);
+            this.btnReportIssues.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.btnReportIssues.ForeColor = System.Drawing.Color.White;
             this.btnReportIssues.Location = new System.Drawing.Point(250, 50);
             this.btnReportIssues.Name = "btnReportIssues";
@@ -96,14 +97,15 @@
             // btnLocalEvents
             // 
             this.btnLocalEvents.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.btnLocalEvents.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(149)))), ((int)(((byte)(165)))), ((int)(((byte)(166)))));
-            this.btnLocalEvents.Cursor = System.Windows.Forms.Cursors.No;
-            this.btnLocalEvents.Enabled = false;
+            this.btnLocalEvents.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(204)))), ((int)(((byte)(113)))));  
+            this.btnLocalEvents.Cursor = System.Windows.Forms.Cursors.Hand;  // ← CHANGED to Hand
             this.btnLocalEvents.FlatAppearance.BorderSize = 0;
+            this.btnLocalEvents.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(174)))), ((int)(((byte)(96)))));  
+            this.btnLocalEvents.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(224)))), ((int)(((byte)(123)))));  
             this.btnLocalEvents.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLocalEvents.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.btnLocalEvents.ForeColor = System.Drawing.Color.White;
-            this.btnLocalEvents.Location = new System.Drawing.Point(250, 125);
+            this.btnLocalEvents.Location = new System.Drawing.Point(250, 123);
             this.btnLocalEvents.Name = "btnLocalEvents";
             this.btnLocalEvents.Size = new System.Drawing.Size(300, 55);
             this.btnLocalEvents.TabIndex = 1;
@@ -155,7 +157,7 @@
             this.lblDateTime.ForeColor = System.Drawing.Color.White;
             this.lblDateTime.Location = new System.Drawing.Point(600, 20);
             this.lblDateTime.Name = "lblDateTime";
-            this.lblDateTime.Size = new System.Drawing.Size(85, 20);
+            this.lblDateTime.Size = new System.Drawing.Size(92, 25);
             this.lblDateTime.TabIndex = 2;
             this.lblDateTime.Text = "Loading...";
             this.lblDateTime.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -196,6 +198,19 @@
             this.pnlButtons.Size = new System.Drawing.Size(800, 460);
             this.pnlButtons.TabIndex = 4;
             // 
+            // lblCommunityStats
+            // 
+            this.lblCommunityStats.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.lblCommunityStats.AutoSize = true;
+            this.lblCommunityStats.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblCommunityStats.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(127)))), ((int)(((byte)(140)))), ((int)(((byte)(141)))));
+            this.lblCommunityStats.Location = new System.Drawing.Point(325, 340);
+            this.lblCommunityStats.Name = "lblCommunityStats";
+            this.lblCommunityStats.Size = new System.Drawing.Size(184, 20);
+            this.lblCommunityStats.TabIndex = 8;
+            this.lblCommunityStats.Text = "Loading community stats...";
+            this.lblCommunityStats.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
             // communityProgressBar
             // 
             this.communityProgressBar.Anchor = System.Windows.Forms.AnchorStyles.None;
@@ -215,23 +230,10 @@
             this.lblCommunityProgress.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(94)))));
             this.lblCommunityProgress.Location = new System.Drawing.Point(285, 290);
             this.lblCommunityProgress.Name = "lblCommunityProgress";
-            this.lblCommunityProgress.Size = new System.Drawing.Size(230, 19);
+            this.lblCommunityProgress.Size = new System.Drawing.Size(305, 23);
             this.lblCommunityProgress.TabIndex = 7;
             this.lblCommunityProgress.Text = "Community Engagement This Month";
             this.lblCommunityProgress.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // lblCommunityStats
-            // 
-            this.lblCommunityStats.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.lblCommunityStats.AutoSize = true;
-            this.lblCommunityStats.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblCommunityStats.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(127)))), ((int)(((byte)(140)))), ((int)(((byte)(141)))));
-            this.lblCommunityStats.Location = new System.Drawing.Point(325, 340);
-            this.lblCommunityStats.Name = "lblCommunityStats";
-            this.lblCommunityStats.Size = new System.Drawing.Size(150, 15);
-            this.lblCommunityStats.TabIndex = 8;
-            this.lblCommunityStats.Text = "Loading community stats...";
-            this.lblCommunityStats.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // btnUserGuide
             // 
@@ -261,22 +263,20 @@
             this.lblUserGuide.Location = new System.Drawing.Point(50, 415);
             this.lblUserGuide.MaximumSize = new System.Drawing.Size(700, 0);
             this.lblUserGuide.Name = "lblUserGuide";
-            this.lblUserGuide.Size = new System.Drawing.Size(694, 30);
+            this.lblUserGuide.Size = new System.Drawing.Size(647, 60);
             this.lblUserGuide.TabIndex = 4;
-            this.lblUserGuide.Text = "• Click \"Report Issues\" to submit municipal service requests\r\n• \"Local Events & A" +
-    "nnouncements\" and \"Service Request Status\" will be available in future updates\r\n" +
-    "• Need help? Click the User Guide button • Contact: municipal.services@city.gov";
+            this.lblUserGuide.Text = resources.GetString("lblUserGuide.Text");
             this.lblUserGuide.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // lblWelcome
             // 
             this.lblWelcome.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.lblWelcome.AutoSize = true;
-            this.lblWelcome.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Regular);
+            this.lblWelcome.Font = new System.Drawing.Font("Segoe UI", 14F);
             this.lblWelcome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(94)))));
             this.lblWelcome.Location = new System.Drawing.Point(280, 20);
             this.lblWelcome.Name = "lblWelcome";
-            this.lblWelcome.Size = new System.Drawing.Size(240, 25);
+            this.lblWelcome.Size = new System.Drawing.Size(282, 32);
             this.lblWelcome.TabIndex = 5;
             this.lblWelcome.Text = "Welcome to our services!";
             // 
@@ -299,22 +299,19 @@
             this.lblVersion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(189)))), ((int)(((byte)(195)))), ((int)(((byte)(199)))));
             this.lblVersion.Location = new System.Drawing.Point(700, 25);
             this.lblVersion.Name = "lblVersion";
-            this.lblVersion.Size = new System.Drawing.Size(85, 15);
+            this.lblVersion.Size = new System.Drawing.Size(91, 20);
             this.lblVersion.TabIndex = 0;
             this.lblVersion.Text = "Version 1.0.0";
             // 
             // MainMenuForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 19F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 615);
             this.Controls.Add(this.pnlButtons);
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.pnlFooter);
             this.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable;
-            this.MaximizeBox = true;
-            this.MinimizeBox = true;
             this.MinimumSize = new System.Drawing.Size(800, 615);
             this.Name = "MainMenuForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

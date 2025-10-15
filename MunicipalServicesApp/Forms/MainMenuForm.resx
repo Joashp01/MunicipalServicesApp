@@ -117,4 +117,12 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <metadata name="timer.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <data name="lblUserGuide.Text" xml:space="preserve">
+    <value>• Click "Report Issues" to submit municipal service requests
+• "Local Events &amp; Announcements" and "Service Request Status" will be available in future updates
+• Need help? Click the User Guide button • Contact: municipal.services@city.gov</value>
+  </data>
 </root>

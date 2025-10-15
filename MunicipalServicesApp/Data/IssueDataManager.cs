@@ -127,6 +127,8 @@ namespace MunicipalServicesApp.Data
         }
 
         /// <summary>
+        /// GeeksforGeeks (2022) CRUD Operations in C# with List Collection. Available at: https://www.geeksforgeeks.org/crud-operations-in-c-sharp/
+        ///(Accessed: 1 September 2025).
         /// Gets available categories (you can expand this list)
         /// </summary>
         /// <returns>List of category names</returns>
@@ -147,3 +149,4 @@ namespace MunicipalServicesApp.Data
         }
     }
 }
+

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
+using MunicipalServicesApp.Data;
 
 namespace MunicipalServicesApp.Forms
 {
@@ -16,35 +17,75 @@ namespace MunicipalServicesApp.Forms
         {
             this.Text = "Municipal Services Portal";
 
-            // Enhanced tooltips for better user experience
+            
             ToolTip toolTip = new ToolTip();
             toolTip.IsBalloon = true;
             toolTip.ToolTipTitle = "Help";
 
             toolTip.SetToolTip(btnReportIssues, "Click to report a new issue in your area\n(Potholes, streetlights, water issues, etc.)");
-            toolTip.SetToolTip(btnLocalEvents, "Coming Soon - View local events and announcements\n(Community meetings, road closures, etc.)");
+            toolTip.SetToolTip(btnLocalEvents, "View local events and announcements\n(Community meetings, road closures, etc.)");
             toolTip.SetToolTip(btnServiceStatus, "Coming Soon - Check the status of your service requests\n(Track progress of your reports)");
             toolTip.SetToolTip(btnUserGuide, "Click for detailed instructions on how to use this application");
             toolTip.SetToolTip(btnExit, "Close the application safely");
             toolTip.SetToolTip(lblDateTime, "Current date and time - updates automatically");
         }
+        public void UpdateCommunityProgress()
+        {
+            // Get total reports from data manager
+            int totalReports = IssueDataManager.Instance.GetIssueCount();
+
+            
+            int monthlyGoal = 500;
+
+            
+            communityProgressBar.Value = Math.Min(totalReports, monthlyGoal);
+
+            
+            double percentage = (totalReports / (double)monthlyGoal) * 100;
+
+            
+            lblCommunityStats.Text = $"{totalReports} / {monthlyGoal} reports ({percentage:F1}%)";
+
+            
+            if (totalReports >= monthlyGoal)
+            {
+                lblCommunityStats.ForeColor = Color.FromArgb(39, 174, 96); 
+                lblCommunityStats.Text = $"{totalReports} / {monthlyGoal} - Monthly Goal Achieved! 🎉";
+            }
+            else if (totalReports >= monthlyGoal * 0.75)
+            {
+                lblCommunityStats.ForeColor = Color.FromArgb(52, 152, 219); 
+                lblCommunityStats.Text += " - Almost there!";
+            }
+            else if (totalReports >= monthlyGoal * 0.5)
+            {
+                lblCommunityStats.ForeColor = Color.FromArgb(243, 156, 18); 
+                lblCommunityStats.Text += " - Halfway to goal";
+            }
+            else
+            {
+                lblCommunityStats.ForeColor = Color.FromArgb(127, 140, 141); 
+            }
+        }
 
         private void MainMenuForm_Load(object sender, EventArgs e)
         {
-            // Initialize date/time display
+           
             UpdateDateTime();
 
-            // Start the timer for real-time clock
+            
             timer.Start();
 
-            // Welcome message for first-time users
+            
             ShowWelcomeMessage();
 
-            // Set up resize event handler for responsive layout
+           
             this.Resize += MainMenuForm_Resize;
 
-            // Initial layout adjustment
+            
             AdjustLayoutForResize();
+
+            UpdateCommunityProgress();
         }
 
         private void MainMenuForm_Resize(object sender, EventArgs e)
@@ -54,7 +95,7 @@ namespace MunicipalServicesApp.Forms
 
         private void AdjustLayoutForResize()
         {
-            // Adjust date/time label position to stay in top-right
+           
             if (lblDateTime != null && pnlHeader != null)
             {
                 lblDateTime.Location = new Point(
@@ -63,7 +104,7 @@ namespace MunicipalServicesApp.Forms
                 );
             }
 
-            // Adjust version label position to stay in bottom-right
+            
             if (lblVersion != null && pnlFooter != null)
             {
                 lblVersion.Location = new Point(
@@ -139,7 +180,9 @@ Press OK to continue using the application.";
                 DialogResult result = reportForm.ShowDialog();
                 this.Show();
 
-                // Refresh the main form when returning
+                // UPDATE COMMUNITY PROGRESS AFTER RETURNING
+                UpdateCommunityProgress();
+
                 this.BringToFront();
                 this.Focus();
             }
@@ -153,15 +196,21 @@ Press OK to continue using the application.";
 
         private void btnLocalEvents_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("This feature is coming in a future update!\n\n" +
-                          "The Local Events & Announcements section will include:\n" +
-                          "• Community meetings and town halls\n" +
-                          "• Road closures and construction updates\n" +
-                          "• Municipal announcements\n" +
-                          "• Public event calendars\n\n" +
-                          "Stay tuned for updates!",
-                          "Feature Coming Soon",
-                          MessageBoxButtons.OK, MessageBoxIcon.Information);
+            try
+            {
+                LocalEventsForm eventsForm = new LocalEventsForm();
+                this.Hide();
+                DialogResult result = eventsForm.ShowDialog();
+                this.Show();
+                this.BringToFront();
+                this.Focus();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error opening Local Events form:\n{ex.Message}",
+                              "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Show();
+            }
         }
 
         private void btnServiceStatus_Click(object sender, EventArgs e)
@@ -189,7 +238,7 @@ Press OK to continue using the application.";
                 "Confirm Exit",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question,
-                MessageBoxDefaultButton.Button2); // Default to "No"
+                MessageBoxDefaultButton.Button2); 
 
             if (result == DialogResult.Yes)
             {
@@ -223,14 +272,14 @@ Press OK to continue using the application.";
             base.OnFormClosing(e);
         }
 
-        // Additional helper method for future enhancements
+       
         private void RefreshDateTime()
         {
-            // This method can be called if you need to manually refresh the time
+            
             UpdateDateTime();
         }
 
-        // Method to handle potential errors gracefully
+        
         private void HandleError(string operation, Exception ex)
         {
             string errorMessage = $"An error occurred during {operation}:\n\n{ex.Message}\n\n" +
@@ -241,4 +290,9 @@ Press OK to continue using the application.";
                           MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
+    //GeeksforGeeks (2022) C# ProgressBar Control. Available at: https://www.geeksforgeeks.org/c-sharp-progressbar-control/
+    //(Accessed: 1 September 2025).
+
+   // GeeksforGeeks(2023) C# | Windows Forms Basics. Available at: https://www.geeksforgeeks.org/c-sharp-windows-forms/
+ //(Accessed: 1 September 2025).
 }

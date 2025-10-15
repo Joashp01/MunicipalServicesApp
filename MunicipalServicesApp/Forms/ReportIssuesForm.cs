@@ -15,14 +15,14 @@ namespace MunicipalServicesApp.Forms
         private readonly List<string> attachedFiles = new List<string>();
         private int reportCount = 0;
 
-        // Add location button fields
+        
         private Button btnUseMyLocation;
         private Button btnOpenMap;
 
         public ReportIssuesForm()
         {
             InitializeComponent();
-            AddLocationButtons(); // Create location buttons
+            AddLocationButtons(); 
             LoadCategories();
             CustomizeForm();
             SetupProgressBar();
@@ -31,7 +31,7 @@ namespace MunicipalServicesApp.Forms
 
         private void AddLocationButtons()
         {
-            // Create Use My Location button
+            
             btnUseMyLocation = new Button()
             {
                 Name = "btnUseMyLocation",
@@ -47,7 +47,7 @@ namespace MunicipalServicesApp.Forms
             btnUseMyLocation.FlatAppearance.BorderSize = 0;
             btnUseMyLocation.Click += btnUseMyLocation_Click;
 
-            // Create Open Map button  
+           
             btnOpenMap = new Button()
             {
                 Name = "btnOpenMap",
@@ -63,11 +63,11 @@ namespace MunicipalServicesApp.Forms
             btnOpenMap.FlatAppearance.BorderSize = 0;
             btnOpenMap.Click += btnOpenMap_Click;
 
-            // Add buttons to the form
+            
             this.Controls.Add(btnUseMyLocation);
             this.Controls.Add(btnOpenMap);
 
-            // Make location textbox smaller to fit buttons
+            
             txtLocation.Width = txtLocation.Width - 190;
         }
 
@@ -676,3 +676,5 @@ Thank you for helping improve our community!";
         #endregion
     }
 }
+//GeeksforGeeks (2024) C# Form Validation Techniques. Available at: https://www.geeksforgeeks.org/validation-in-c-sharp/
+//(Accessed: 9 September 2025).
